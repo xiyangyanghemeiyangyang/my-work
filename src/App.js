@@ -62,7 +62,7 @@ const Home = () => {
     <div className="p-6 animate-[fadeIn_400ms_ease-out]">
       <style>{`@keyframes fadeIn{from{opacity:.0;transform:translateY(4px)}to{opacity:1;transform:none}}`}</style>
       <div className="mb-6">
-        <div className="text-3xl md:text-4xl font-semibold text-slate-100">你好，我是 Liese</div>
+        <div className="text-3xl md:text-4xl font-semibold text-slate-100">你好，我是 喜羊羊</div>
         <div className="mt-2 text-slate-400">专注于简洁、可维护与高性能的前端产品</div>
         <div className="mt-2 text-primary-400 text-sm">
           {typed}
@@ -138,7 +138,7 @@ const Projects = () => (
 
 const About = () => (
   <PageShell title="关于我">
-    前端工程师，专注于 React 生态与工程化实践，追求清爽的产品体验。
+    前端工程实习生，专注于 React 生态与工程化实践，追求清爽的产品体验。
   </PageShell>
 );
 
