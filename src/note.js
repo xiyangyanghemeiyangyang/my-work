@@ -2,30 +2,30 @@
 export const projects = [
   {
     id: 'dashboard',
-    name: '项目一：数据可视化仪表盘',
-    desc: 'React + ECharts 实现的轻量仪表盘',
-    cover: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop',
+    name: '项目一：答案之书小程序',
+    desc: 'React + DeepSeek大模型API引入',
+    cover: './image/答案之书.jpg',
     detail:
-      '该项目基于 React 与 ECharts，包含可配置图表、深色主题、响应式布局与数据懒加载。重点优化首屏速度与图表更新性能，适合展示关键业务指标。',
-    tags: ['React', 'ECharts']
+      '该项目基于 React 与 DeepSeek大模型API引入,完成了AI对话的功能，和随机答案的生成。',
+    tags: ['React', 'DeepSeek']
   },
   {
     id: 'md-blog',
-    name: '项目二：Markdown 博客',
-    desc: '静态生成与搜索优化',
-    cover: 'https://images.unsplash.com/photo-1515871204537-9dc77c7e3a19?q=80&w=1200&auto=format&fit=crop',
+    name: '项目二：备忘录小网站',
+    desc: '简单的页面渲染和数据存储',
+    cover: './image/备忘录.jpg',
     detail:
-      '支持 Markdown 渲染、目录导航、代码高亮与 RSS；通过预渲染和懒加载图片提升 SEO 与性能。',
-    tags: ['React', 'SSG']
+      '微信云函数的存储，数据的展示和添加，数据的删除和修改。',
+    tags: ['React', '云函数']
   },
   {
     id: 'img-tool',
-    name: '项目三：图片优化工具',
-    desc: '前端压缩与批处理',
-    cover: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1200&auto=format&fit=crop',
+    name: '项目三：工作报告小程序',
+    desc: '实现管理员批阅系统，支持Markdown格式反馈',
+    cover: './image/工作报告.jpg',
     detail:
-      '内置多种压缩策略（质量、分辨率、格式转换），支持批量处理与下载，兼容常见浏览器。',
-    tags: ['Node', 'Tooling']
+      '独立开发包含用户认证、报告填写、数据查询等功能的完整工作流，实现100%数据权限隔离',
+    tags: ['Vue', '阿里云数据库']
   }
 ];
 

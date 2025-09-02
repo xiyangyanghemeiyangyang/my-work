@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { BrowserRouter, Routes, Route, NavLink, useParams, useNavigate, Link } from 'react-router-dom';
 import './index.css';
 import { projects } from './note';
@@ -30,11 +30,84 @@ const PageShell = ({ title, children }) => (
   </div>
 );
 
-const Home = () => (
-  <PageShell title="欢迎来到我的作品集">
-    这里收录了我个人完成的项目与练习，界面简洁、快速浏览。
-  </PageShell>
-);
+const Home = () => {
+  const phrases = useMemo(() => ['前端工程师', 'React & TypeScript', 'AI 应用探索', '数据可视化'], []);
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [typed, setTyped] = useState('');
+  const [featuredIndex, setFeaturedIndex] = useState(0);
+
+  useEffect(() => {
+    const full = phrases[phraseIndex];
+    setTyped('');
+    let i = 0;
+    const t = setInterval(() => {
+      i += 1;
+      setTyped(full.slice(0, i));
+      if (i >= full.length) {
+        clearInterval(t);
+        setTimeout(() => setPhraseIndex((p) => (p + 1) % phrases.length), 1400);
+      }
+    }, 60);
+    return () => clearInterval(t);
+  }, [phraseIndex, phrases]);
+
+  useEffect(() => {
+    const id = setInterval(() => setFeaturedIndex((n) => (n + 1) % projects.length), 3000);
+    return () => clearInterval(id);
+  }, []);
+
+  const featured = projects[featuredIndex];
+
+  return (
+    <div className="p-6 animate-[fadeIn_400ms_ease-out]">
+      <style>{`@keyframes fadeIn{from{opacity:.0;transform:translateY(4px)}to{opacity:1;transform:none}}`}</style>
+      <div className="mb-6">
+        <div className="text-3xl md:text-4xl font-semibold text-slate-100">你好，我是 Liese</div>
+        <div className="mt-2 text-slate-400">专注于简洁、可维护与高性能的前端产品</div>
+        <div className="mt-2 text-primary-400 text-sm">
+          {typed}
+          <span className="inline-block w-[8px] h-[1.2em] align-[-3px] bg-primary-400 ml-1 animate-pulse" />
+        </div>
+      </div>
+
+      <div>
+        <div className="text-sm text-slate-400 mb-2">个人标签</div>
+        <div className="flex flex-wrap gap-2">
+          {['前端工程师','React','TypeScript','Node.js','AI 应用','数据可视化','工程化','UI/UX'].map(tag => (
+            <span key={tag} className="text-xs px-2 py-0.5 rounded-base border border-slate-700 text-slate-300 transition-colors hover:border-slate-600">{tag}</span>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-8">
+        <div className="text-sm text-slate-400 mb-2">精选项目</div>
+        <div className="card overflow-hidden">
+          <div className="grid grid-cols-1 md:grid-cols-3">
+            <div className="md:col-span-2 border-b md:border-b-0 md:border-r border-slate-800">
+              <div className="aspect-[16/9] w-full overflow-hidden">
+                <img src={featured.cover} alt={featured.name} className="w-full h-full object-cover" />
+              </div>
+            </div>
+            <div className="p-5">
+              <div className="text-slate-100 font-medium">{featured.name}</div>
+              <div className="text-sm text-slate-400 mt-1">{featured.desc}</div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {featured.tags.map(t => (
+                  <span key={t} className="text-xs px-2 py-0.5 rounded-base border border-slate-700 text-slate-300">{t}</span>
+                ))}
+              </div>
+              <div className="mt-4 flex items-center gap-2 text-sm text-slate-400">
+                <button className="px-2 py-1 rounded-base border border-slate-700 hover:border-slate-600" onClick={() => setFeaturedIndex(i => (i - 1 + projects.length) % projects.length)}>上一项</button>
+                <button className="px-2 py-1 rounded-base border border-slate-700 hover:border-slate-600" onClick={() => setFeaturedIndex(i => (i + 1) % projects.length)}>下一项</button>
+                <span className="ml-auto">{featuredIndex + 1} / {projects.length}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 // 数据来源见 ./note.js
 
@@ -71,7 +144,7 @@ const About = () => (
 
 const Contact = () => (
   <PageShell title="联系我">
-    可通过邮箱 example@mail.com 或 GitHub 与我取得联系。
+    可通过邮箱 f2298594536@outlook.com 或 GitHub 与我取得联系。
   </PageShell>
 );
 
